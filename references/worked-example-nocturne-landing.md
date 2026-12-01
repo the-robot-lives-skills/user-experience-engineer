@@ -613,7 +613,7 @@ Before launch, verify against the full Nocturne implementation checklist from th
 
 ---
 
-*For the Nocturne style specification, see [styles/nocturne.md](styles/nocturne.md). For the YAML theme system and CSS generation pipeline, see [references/outputs/engine-styleguide.md](outputs/engine-styleguide.md). For landing page patterns and conversion frameworks, see [references/outputs/landing-pages.md](outputs/landing-pages.md).*
+*For the Nocturne style specification, see [styles/nocturne.md](styles/nocturne.md). For the YAML theme system and CSS generation pipeline, see references/outputs/engine-styleguide.md. For landing page patterns and conversion frameworks, see [references/outputs/landing-pages.md](outputs/landing-pages.md).*
 
 ---
 

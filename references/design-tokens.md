@@ -544,7 +544,7 @@ Before naming a new token:
 
 ---
 
-*For style-specific token application, see the style specifications: [minimal-tech.md](styles/minimal-tech.md), [nocturne.md](styles/nocturne.md), etc. For the engine integration guide, see [references/outputs/engine-styleguide.md](outputs/engine-styleguide.md).*
+*For style-specific token application, see the style specifications: [minimal-tech.md](styles/minimal-tech.md), [nocturne.md](styles/nocturne.md), etc. For the engine integration guide, see references/outputs/engine-styleguide.md.*
 
 ---
 

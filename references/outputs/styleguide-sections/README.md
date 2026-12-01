@@ -3,7 +3,7 @@
 > Content guidance for each section of a style guide. Documents *what* to include, *why* it matters, and best practices — independent of any specific visual style.
 
 For the *construction process*, see [`../../process/style-guide-construction.md`](../../process/style-guide-construction.md).
-For the *engine rendering process*, see [`../engine-styleguide.md`](../engine-styleguide.md).
+For the *engine rendering process*, see `../engine-styleguide.md`.
 For a worked example, see `styleguide-reference.html` in the fivetillplan project.
 
 ---

@@ -710,20 +710,20 @@ export function Testimonials({ title, testimonials }: TestimonialsProps) {
 
 ## 6. Form Patterns
 
-### 6.1 Waitlist Form (foryou Signup Service Integration)
+### 6.1 Waitlist Form (signup service Integration)
 
-All portfolio project waitlist/signup forms use the same pattern: a client-side `"use client"` component that POSTs directly to the foryou public signups API. No server actions needed — foryou's public endpoint handles validation, rate-limiting, and (by default) double-opt-in.
+All portfolio project waitlist/signup forms use the same pattern: a client-side `"use client"` component that POSTs directly to the signup service public API. No server actions needed — the service's public endpoint handles validation, rate-limiting, and (by default) double-opt-in.
 
 **Convention:**
-- foryou instance: `https://foryou.therobotlives.com`
+- signup service instance: `https://signup.example.com`
 - Endpoint: `POST /api/v1/public/lists/<public_slug>/signups`
-- Each project gets its own foryou List identified by a `public_slug`, provisioned server-side ahead of go-live — see `projects/foryou.therobotlives.com/provisioning/`. An unknown slug silently drops the signup, so confirm provisioning before launch.
-- Request body must nest the email under `values`: `{ "values": { "email": "<addr>" }, "source": "<public_slug>", "company_website": "" }`. The empty `company_website` field is foryou's honeypot — leave it blank.
+- Each project gets its own signup list identified by a `public_slug`, provisioned server-side ahead of go-live — see `projects/signup.example.com/provisioning/`. An unknown slug silently drops the signup, so confirm provisioning before launch.
+- Request body must nest the email under `values`: `{ "values": { "email": "<addr>" }, "source": "<public_slug>", "company_website": "" }`. The empty `company_website` field is the service's honeypot — leave it blank.
 - No auth required, CORS-open, rate-limited to 5 requests/min/IP.
 - The endpoint always returns a no-leak `202 {"accepted":true}` for any well-formed POST — it never reveals whether the email was new, a duplicate, or invalid. Treat any non-2xx as the only real error signal.
 - The form is a `"use client"` component with `useState` for email and status
 - Status states: `idle` → `loading` → `success` | `error`
-- On success, show a confirmation message (waitlist Lists default to double opt-in, so foryou sends a confirmation email)
+- On success, show a confirmation message (waitlist Lists default to double opt-in, so the service sends a confirmation email)
 - The component accepts a `buttonText` prop for reuse across hero and final CTA sections
 
 ```tsx
@@ -732,11 +732,11 @@ All portfolio project waitlist/signup forms use the same pattern: a client-side 
 
 import { useState } from "react";
 
-// Signups flow to the foryou signup service (foryou.therobotlives.com).
-// The foryou List with this public_slug must be provisioned before go-live —
-// see projects/foryou.therobotlives.com/provisioning/.
-const FORYOU_BASE_URL = "https://foryou.therobotlives.com";
-const FORYOU_LIST_SLUG = "<your-list-slug>"; // e.g. "myproject-waitlist"
+// Signups flow to the hosted signup service (signup.example.com).
+// The public list with this public_slug must be provisioned before go-live —
+// see projects/signup.example.com/provisioning/.
+const SIGNUP_BASE_URL = "https://signup.example.com";
+const SIGNUP_LIST_SLUG = "<your-list-slug>"; // e.g. "myproject-waitlist"
 
 export default function WaitlistForm({
   buttonText = "Join Waitlist",
@@ -754,13 +754,13 @@ export default function WaitlistForm({
 
     try {
       const res = await fetch(
-        `${FORYOU_BASE_URL}/api/v1/public/lists/${FORYOU_LIST_SLUG}/signups`,
+        `${SIGNUP_BASE_URL}/api/v1/public/lists/${SIGNUP_LIST_SLUG}/signups`,
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             values: { email },
-            source: FORYOU_LIST_SLUG,
+            source: SIGNUP_LIST_SLUG,
             company_website: "", // honeypot — expected empty
           }),
         },
@@ -819,7 +819,7 @@ import WaitlistForm from "./waitlist-form";
 <WaitlistForm buttonText="Join the Waitlist" />
 ```
 
-**List slugs:** foryou List `public_slug` values are project-specific and provisioned per `projects/foryou.therobotlives.com/provisioning/` — confirm the slug there rather than hardcoding a known-good list here.
+**List slugs:** public list `public_slug` values are project-specific and provisioned per `projects/signup.example.com/provisioning/` — confirm the slug there rather than hardcoding a known-good list here.
 
 **Styling notes:**
 - The form layout (`flex-col sm:flex-row`), input, button, success, and error styles are all applied per the chosen design system — the structure stays the same, only class names change

@@ -76,7 +76,7 @@ Write the design philosophy and brand identity sections:
 
 **Output:** Design philosophy + brand identity.
 
-**Engine output:** Extracts to `../../assets/theme-template/style-guide.meta.yaml` (slug, name, title, description) + `../../assets/theme-template/branding.yaml` (intent, perception, audience, tone, keywords). See [`engine-styleguide.md §4.1`](../outputs/engine-styleguide.md#41-00-header--brand-identity--style-guidemetayaml--brandingyaml).
+**Engine output:** Extracts to `../../assets/theme-template/style-guide.meta.yaml` (slug, name, title, description) + `../../assets/theme-template/branding.yaml` (intent, perception, audience, tone, keywords). See `engine-styleguide.md §4.1`.
 
 ### Step 2: Design Tokens (§01)
 
@@ -101,7 +101,7 @@ Does the brand have an existing accent color?
 
 **Output:** Complete CSS custom properties block, organized by category.
 
-**Engine output:** Decomposes into `../../assets/theme-template/style-guide.vars.yaml` groups. Each `/* Category */` comment becomes a named group. Only include tokens that differ from the engine's base theme — the cascade derives ~300 tokens from ~12 seeds. See [`engine-styleguide.md §4.2`](../outputs/engine-styleguide.md#42-01-design-tokens--style-guidevarsyaml).
+**Engine output:** Decomposes into `../../assets/theme-template/style-guide.vars.yaml` groups. Each `/* Category */` comment becomes a named group. Only include tokens that differ from the engine's base theme — the cascade derives ~300 tokens from ~12 seeds. See `engine-styleguide.md §4.2`.
 
 ### Step 3: Color Palette (§02)
 
@@ -116,7 +116,7 @@ Expand the color tokens into a full palette reference with usage rules and acces
 
 **Output:** Palette visualization + usage rules + contrast table.
 
-**Engine output:** Extracts to `../../assets/theme-template/style-guide.color-palette.yaml` (color groups with `var()` references + usage notes). If light/dark modes are defined, also `../../assets/theme-template/style-guide.color-modes.yaml`. See [`engine-styleguide.md §4.3`](../outputs/engine-styleguide.md#43-02-color-palette--style-guidecolor-paletteyaml).
+**Engine output:** Extracts to `../../assets/theme-template/style-guide.color-palette.yaml` (color groups with `var()` references + usage notes). If light/dark modes are defined, also `../../assets/theme-template/style-guide.color-modes.yaml`. See `engine-styleguide.md §4.3`.
 
 ### Step 4: Typography (§03)
 
@@ -146,7 +146,7 @@ Select fonts from the style spec's recommendations. Adjust scale to content need
 
 **Output:** Font stack declarations + type scale table + font source table with links.
 
-**Engine output:** Extracts to `../../assets/theme-template/style-guide.typography.yaml` — font family entries (`typography[]`) with var references, weights, descriptions; type scale becomes `typography-classes[]`. Font URL goes into `../../assets/theme-template/branding.yaml`. See [`engine-styleguide.md §4.4`](../outputs/engine-styleguide.md#44-03-typography--style-guidetypographyyaml).
+**Engine output:** Extracts to `../../assets/theme-template/style-guide.typography.yaml` — font family entries (`typography[]`) with var references, weights, descriptions; type scale becomes `typography-classes[]`. Font URL goes into `../../assets/theme-template/branding.yaml`. See `engine-styleguide.md §4.4`.
 
 ### Step 5: Spacing & Layout (§04)
 
@@ -160,7 +160,7 @@ Select fonts from the style spec's recommendations. Adjust scale to content need
 
 **Output:** Spacing scale + component spacing + grid specification + layout patterns.
 
-**Engine output:** Extracts to `../../assets/theme-template/style-guide.spacing.yaml` (grid, container, rhythm) + `../../assets/theme-template/style-guide.page-layouts.yaml` (content width presets with chrome). See [`engine-styleguide.md §4.5`](../outputs/engine-styleguide.md#45-04-spacing--layout--style-guidespacingyaml--style-guidepage-layoutsyaml).
+**Engine output:** Extracts to `../../assets/theme-template/style-guide.spacing.yaml` (grid, container, rhythm) + `../../assets/theme-template/style-guide.page-layouts.yaml` (content width presets with chrome). See `engine-styleguide.md §4.5`.
 
 ### Step 6: Buttons (§05) + Input Fields (§06)
 
@@ -187,7 +187,7 @@ Apply the color, typography, and spacing decisions to interactive controls.
 
 **Output:** CSS snippets for buttons and inputs as separate sections.
 
-**Engine output:** Component CSS goes into `../../assets/theme-template/style-guide.css-snippets.yaml` as named snippets with `target-section: buttons` or `target-section: inputs`. Snippets are accumulated (merged with base theme). See [`engine-styleguide.md §4.6`](../outputs/engine-styleguide.md#46-05-06-buttons--inputs--style-guidecss-snippetsyaml).
+**Engine output:** Component CSS goes into `../../assets/theme-template/style-guide.css-snippets.yaml` as named snippets with `target-section: buttons` or `target-section: inputs`. Snippets are accumulated (merged with base theme). See `engine-styleguide.md §4.6`.
 
 ### Step 7: Navigation (§07) + Status Indicators (§08) + Cards (§09)
 
@@ -210,7 +210,7 @@ Apply the color, typography, and spacing decisions to interactive controls.
 
 **Output:** Three separate sections (navigation, status indicators, cards).
 
-**Engine output:** Navigation → `../../assets/theme-template/style-guide.shell-layouts.yaml` (full-page shells with chrome + zones). Status indicators → `../../assets/theme-template/style-guide.semantic-classes.yaml` (danger, warning, info, success classes). Cards → `../../assets/theme-template/style-guide.css-snippets.yaml` (card CSS as snippets with `target-section: cards`). See [`engine-styleguide.md §4.7-4.8`](../outputs/engine-styleguide.md#47-07-navigation--style-guideshell-layoutsyaml).
+**Engine output:** Navigation → `../../assets/theme-template/style-guide.shell-layouts.yaml` (full-page shells with chrome + zones). Status indicators → `../../assets/theme-template/style-guide.semantic-classes.yaml` (danger, warning, info, success classes). Cards → `../../assets/theme-template/style-guide.css-snippets.yaml` (card CSS as snippets with `target-section: cards`). See `engine-styleguide.md §4.7-4.8`.
 
 ### Step 8: Core Components (§10) + Project Components (§11) + Screens (§12)
 
@@ -419,7 +419,7 @@ Check your mix against SKILL.md's compatibility guidance:
 
 ## 5. Output Template
 
-Every completed style guide should follow this canonical structure. Sections are numbered to match the styleguide-engine's section registry, ensuring the markdown source and the engine rendering stay in sync. The markdown is the **source of truth** — extract YAML from it via [`../outputs/engine-styleguide.md`](../outputs/engine-styleguide.md).
+Every completed style guide should follow this canonical structure. Sections are numbered to match the styleguide-engine's section registry, ensuring the markdown source and the engine rendering stay in sync. The markdown is the **source of truth** — extract YAML from it via `../outputs/engine-styleguide.md`.
 
 Sections marked *(stub if not applicable)* may be a single line noting "Not applicable — [reason]" or "See [Component Styling](#component-styling) for [topic]." They must still appear as headings so the engine rendering has a 1:1 mapping.
 

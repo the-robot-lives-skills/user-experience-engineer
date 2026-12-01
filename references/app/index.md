@@ -160,7 +160,7 @@ Ship gates for any application UI. Each is checkable in under a minute.
 → `node scripts/design-lint-cli.mjs <url>` → [../eval/rubrics/app-ui-rubric.md](../../eval/rubrics/app-ui-rubric.md) 10-minute triage → [./render-and-critique.md](./render-and-critique.md) visual pass → [../eval/rubrics/accessibility-audit.md](../../eval/rubrics/accessibility-audit.md).
 
 **"Build the component library"**
-→ [./component-api-design.md](./component-api-design.md) → [../design-tokens.md](../design-tokens.md) → [../outputs/engine-styleguide.md](../outputs/engine-styleguide.md).
+→ [./component-api-design.md](./component-api-design.md) → [../design-tokens.md](../design-tokens.md) → ../outputs/engine-styleguide.md.
 
 ---
 

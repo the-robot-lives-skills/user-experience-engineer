@@ -192,7 +192,7 @@ Browser-native `@page` margin boxes (`@bottom-center`, `@top-right`, etc.) have 
 Report: Monthly Revenue Summary
 Filters: Region = APAC · Status = Paid · Excludes refunds
 Date range: 2026-08-01 – 2026-08-31 (Asia/Singapore)
-Generated: 2026-09-05 14:32 UTC by keith.brings@noizu.com
+Generated: 2026-09-05 14:32 UTC by operator@example.com
 ```
 
 - **Full precision vs. display rounding**: a printed report is a permanent record — decide deliberately whether cell values show display-rounded figures (`$1,234.5k`) or full precision, and if rounded, either state the rounding rule once in the footer or provide full precision in a data appendix. A total that doesn't match the visible sum of its rounded line items is a support ticket waiting to happen; either avoid the mismatch (sum before rounding) or label it ("figures may not sum due to rounding").

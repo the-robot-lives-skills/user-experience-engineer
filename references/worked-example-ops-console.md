@@ -259,7 +259,7 @@ Compromise: `j`/`k` navigate to the previous/next deployment *from the detail pa
 ```
 Deployments / api-gateway / v2.4.1                        ← breadcrumb, 12px
 ● Succeeded   api-gateway v2.4.1               [ Roll back ] [ ⋯ ]
-sha 8f3c1d2 · Keith Brings · 2m ago · 1m 42s · production
+sha 8f3c1d2 · A. Operator · 2m ago · 1m 42s · production
 ─────────────────────────────────────────────────────────────────
  Logs   Diff   Events                                      ← tabs, ?tab=
 ```

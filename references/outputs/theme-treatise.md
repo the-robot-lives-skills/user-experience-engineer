@@ -6,7 +6,7 @@
 
 ## 1. Overview
 
-The styleguide-engine renders a theme from ~20 YAML facets in a `theme-{slug}/` directory (see [engine-styleguide.md](engine-styleguide.md)). Those facets encode *values* — hex codes, font stacks, radii — but not *reasoning*. When a theme is fine-tuned, extended, or handed to another agent, the values alone are ambiguous: is `#e85d2f` sacred brand orange or a placeholder? Is the 2px radius a deliberate sharpness statement or an inherited default nobody questioned?
+The styleguide-engine renders a theme from ~20 YAML facets in a `theme-{slug}/` directory (see engine-styleguide.md). Those facets encode *values* — hex codes, font stacks, radii — but not *reasoning*. When a theme is fine-tuned, extended, or handed to another agent, the values alone are ambiguous: is `#e85d2f` sacred brand orange or a placeholder? Is the 2px radius a deliberate sharpness statement or an inherited default nobody questioned?
 
 The **theme treatise** closes that gap. It is the authoritative design-theory document for one theme: the palette narrative, the typographic voice, the motion character, the accessibility commitments — every consequential decision stated with its rationale and its boundaries.
 
@@ -378,8 +378,8 @@ Before handing a treatise to theme-designer:
 
 ## 8. Related Documents
 
-- [engine-styleguide.md](engine-styleguide.md) — the YAML facets a treatise is fine-tuned into
-- [styleguide-setup-guide.md](styleguide-setup-guide.md) — end-to-end engine setup and theme hosting
+- engine-styleguide.md — the YAML facets a treatise is fine-tuned into
+- styleguide-setup-guide.md — end-to-end engine setup and theme hosting
 - [../process/style-guide-construction.md](../process/style-guide-construction.md) — the construction process a treatise documents the results of
 - [../../assets/theme-treatise-template.md](../../assets/theme-treatise-template.md) — fillable skeleton
 

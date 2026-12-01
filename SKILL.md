@@ -103,63 +103,6 @@ Styles can be combined: one dominates (80%), another accents (20%).
 
 > For detailed color palettes, typography scales, spacing systems, component styling, and do's/don'ts, see the individual style files in [references/styles/](references/styles/).
 
-## Styleguide Engine & `@noizu/styleguide` Package
-
-The styleguide-engine is the **primary rendering target** for all style guides. It generates interactive HTML design systems from YAML configuration — an agent writes ~12 seed values and the engine produces 300+ CSS custom properties, 22 component generators, and a full themed style guide.
-
-### The YAML-First Workflow
-
-```
-12 seed values (5 colors, 4 semantics, 1 font family, 1 radius)
-  → 300+ CSS custom properties (gray ramp, spacing scale, component tokens)
-    → 22 CSS generators (cards, buttons, forms, indicators, shells, typography, ...)
-      → complete themed style guide (interactive HTML with live component previews)
-```
-
-**What an agent writes** — 4 YAML files, ~30 lines total:
-
-| File | Contents | Required? |
-|------|----------|-----------|
-| `assets/theme-template/style-guide.meta.yaml` | name, slug, title, description | **Yes** |
-| `assets/theme-template/style-guide.vars.yaml` | ~12 seed tokens (colors, fonts, radius) | **Yes** |
-| `assets/theme-template/branding.yaml` | Brand identity (intent, audience, tone, keywords) | **Yes** |
-| `assets/theme-template/style-guide.color-modes.yaml` | Distinct light/dark surface/text/border tokens | **Yes** |
-
-**What the engine derives** — everything else: full gray ramp, spacing scale, font size scale, component tokens, dark mode, responsive breakpoints, scoped CSS for 22 component types.
-
-> `assets/theme-template/` ships the required 4 plus extended facet variants (`color-palette`, `css-snippets`, `page-layouts`, `semantic-classes`, `shell-layouts`, `spacing`, `typography`) — copy only what you need; the rest inherit from the base theme.
-
-> For the complete YAML schema, section-to-file mapping, and worked examples, see [references/outputs/engine-styleguide.md](references/outputs/engine-styleguide.md).
-> For end-to-end setup (two workflows, checklist, pitfalls), see [references/outputs/styleguide-setup-guide.md](references/outputs/styleguide-setup-guide.md).
-> For fine-tuning treatises into engine theme YAML, see **theme-designer**.
-
-### Package: `@noizu/styleguide`
-
-Published to Verdaccio (`npm.noizu.com`). Provides React components, CSS generation, and the interactive viewer, exposed via grouped subpath imports (`./primitives`, `./showcases`, `./layout`, `./providers`, `./viewers`, `./demos`, `./sections`, `./css-gen`, `./types`) for tree-shaking. Backward-compatible catch-alls (`./components`, `./viewer`) still work but pull in everything — prefer the grouped imports.
-
-> For the full component reference — every subpath, export, and type listed — see [references/outputs/engine-styleguide.md](references/outputs/engine-styleguide.md) §10.
-
-### CLI: `styleguide-serve` (preferred way to render a style guide)
-
-**Default to the npx launcher.** It needs no cloned engine and no scaffolded app — point it at a theme directory and it caches a viewer, symlinks your themes, generates CSS, and starts the dev server:
-
-```bash
-# Via npx (no install required — pulls the latest published package)
-npx @noizu/styleguide serve ./design/theme/
-
-# Custom port; --clean rebuilds a stale viewer cache (e.g. after a package upgrade)
-npx @noizu/styleguide serve ./design/theme/ --port 3001 --clean
-```
-
-The theme directory must contain `theme-*` subdirectories, each with `assets/theme-template/style-guide.meta.yaml`. First run installs dependencies (~20s); subsequent runs start in ~3s. Prefer this over `./serve-project.sh {domain}` (which requires the cloned engine) and over scaffolding a full app — use those only when the style guide must live inside a project's own Next.js frontend.
-
-#### Improperly set up themes are the most common failure — guard against it
-
-1. **Don't hand-author the base theme.** The launcher copies the canonical, complete `theme-style-guide` (the correct base, shipped in the package) into your config dir automatically. Each custom theme sets `base-theme: "theme-style-guide"` and overrides **only the facets that differ** — everything else inherits. A hand-rolled/partial base is the #1 cause of broken renders (no centered content, missing sections, generic styling). To inspect the canonical base, copy it from `node_modules/@noizu/styleguide/dist/engine-src/config/theme-style-guide/`.
-2. **Fill the required fields, or it won't render:** `name` + `slug` in `assets/theme-template/style-guide.meta.yaml` (slug must match the dir suffix), and a non-empty `vars.groups` in `assets/theme-template/style-guide.vars.yaml`. Strongly recommended: `assets/theme-template/branding.yaml`, `color-modes` (light + dark), `semantic-classes`, `page-layouts` (these inherit from base if omitted but should be set for production).
-3. **Read the validation output.** Both CSS generation (console) and the running viewer (a static **alert card** at the top of the page) report problems as `✗ [slug] section: msg` (red = error, breaks rendering) and `⚠ [slug] section: msg` (amber = warning, degrades it). Treat them as a punch list: resolve every `✗`, then every `⚠`. The most common warning is a css/jsx snippet whose `target-section` isn't defined in `page-sections` — add the section id or fix the snippet.
-
-See [references/outputs/styleguide-setup-guide.md](references/outputs/styleguide-setup-guide.md) §2 for the full launcher workflow, required-fields table, and warning reference.
 
 ## Component & Pattern Library
 
@@ -262,10 +205,8 @@ Planning artifacts (md stage):
   └── Sitemap markdown (information architecture)
   ↓
 Format-specific implementations:
-  ├── Full-stack scaffold (Elixir + Next.js + nginx via init-proj-scaffold)
   ├── Next.js/React (interactive web)
   ├── HTML/CSS (static/simple)
-  ├── Engine style guide (interactive, multi-theme via styleguide-engine)
   ├── Theme treatise (design-theory doc consumed by theme-designer)
   ├── Landing page (conversion-focused)
   ├── p5.js (interactive prototype)
@@ -279,13 +220,10 @@ Format-specific implementations:
 
 | Need | Format | Reference |
 |------|--------|-----------|
-| Full-stack project (backend + frontend + infra) | Project Scaffold | `references/outputs/project-scaffold.md` |
 | Personas, stories, screens, components | Product Mgmt Artifacts | `references/outputs/product-management-artifacts.md` |
 | Information architecture | Sitemap Markdown | `references/outputs/sitemap.md` |
 | Production web app | Next.js | `references/outputs/nextjs.md` |
 | Marketing/conversion page | Landing Pages | `references/outputs/landing-pages.md` |
-| Visual style guide | Engine Style Guide | `references/outputs/engine-styleguide.md` |
-| Style guide setup (end-to-end) | Setup Guide | `references/outputs/styleguide-setup-guide.md` |
 | Theme design rationale (pre-YAML) | Theme Treatise | `references/outputs/theme-treatise.md` |
 | Visual direction | SVG Mockups | `references/outputs/svg-mockups.md` |
 | Brand identity / logos | SVG Logos | `references/outputs/svg-logos.md` |
@@ -367,35 +305,17 @@ Need Identification → Pattern Selection → Style Application →
 Accessibility Review → Responsive Adaptation → Documentation
 ```
 
-Start: `references/patterns/components.md` → Style: `styles/<chosen>.md`
+### 6. Style Guide Construction (2-4 hours)
 
-### 6. New Project Scaffold (5 minutes)
-
-```
-init-proj-scaffold <project_dir> <slug> <elixir_module>
-  → Extracts start-app template to projects/<project_dir>/app/
-  → Hydrates Elixir modules, OTP app, Dockerfile, package.json
-  → Registers DB user + databases in Postgres and Redis ACL
-  → cd projects/<project_dir>/app && make init && make build && make run
-```
-
-Start: `references/outputs/project-scaffold.md`
-
-### 7. Style Guide Construction (2-4 hours)
-
-> **Rendering target:** The styleguide-engine is the primary output for all style guides. Write ~12 YAML seed values → engine generates 300+ CSS properties → full interactive style guide. See `references/outputs/engine-styleguide.md` for integration details.
 
 ```
 Brief → Style Selection → Color Derivation → Typography →
 Spacing/Grid → Components → Interaction → Assets → Validation
   ↓
-Convert to engine YAML → styleguide-serve (or ./serve-project.sh) → interactive style guide
 ```
 
 Start: `references/process/style-guide-construction.md` → Examples: `styles/examples/`
 Theme treatise (design rationale, written before YAML extraction): `references/outputs/theme-treatise.md`
-Engine output: `references/outputs/engine-styleguide.md` (YAML extraction, theme templates, dev server)
-Quick preview: `npx @noizu/styleguide serve ./design/theme/`
 
 ### Process Selection
 
@@ -414,7 +334,7 @@ Quick preview: `npx @noizu/styleguide serve ./design/theme/`
 
 ## Visual Direction Mockups
 
-Before committing to a visual style for a new page, site, or brand surface, run the shared mockup-direction workflow (`references/shared/mockup-direction-workflow.md`): plan 3–5 style directions → prepare `.media.prompt` prompts (nano banana / `gemini-2.5-flash-image` preferred) → **hard gate: user approves plan + prompts** → generate → agent critique + user feedback loop → proceed only with the user-selected direction. Tool detection: `generate-media-prompt` CLI first, npl-mcp media tool when live, inline SVG/HTML fallback with disclosed downgrade.
+Before committing to a visual style for a new page, site, or brand surface, run the shared mockup-direction workflow (`references/shared/mockup-direction-workflow.md`): plan 3–5 style directions → prepare `.media.prompt` prompts (nano banana / `gemini-2.5-flash-image` preferred) → **hard gate: user approves plan + prompts** → generate → agent critique + user feedback loop → proceed only with the user-selected direction. Tool detection: `generate-media-prompt` CLI first, MCP media tool when live, inline SVG/HTML fallback with disclosed downgrade.
 
 - **Mockup artifacts:** landing/product-page style boards, hero concepts
 - **Gate trigger:** new page/site/brand surface
@@ -422,15 +342,6 @@ Before committing to a visual style for a new page, site, or brand surface, run 
 - **Bypass:** only on explicit "skip mockups" from the user — note it in the project tracker
 
 ## Quick Start Guides
-
-### Scaffolding a New Project
-1. Run `init-proj-scaffold <domain> <slug> <ElixirModule>`
-2. `cd projects/<domain>/app && make init`
-3. Generate product management artifacts: personas → stories → screens → components (see [references/outputs/product-management-artifacts.md](references/outputs/product-management-artifacts.md))
-4. Set up themes in `frontend/src/config/` → `make regen`
-5. Preview with `npx @noizu/styleguide serve ./design/theme/` (preferred; or `./serve-project.sh <domain>` if the engine is cloned)
-6. `make build && make run` for full Docker stack
-7. See [references/outputs/project-scaffold.md](references/outputs/project-scaffold.md) for full details (includes agent runbook)
 
 ### Designing a SaaS Product
 1. Read [core-philosophy.md](references/core-philosophy.md) (philosophy)
@@ -481,9 +392,6 @@ Before committing to a visual style for a new page, site, or brand surface, run 
 3. Follow [references/process/style-guide-construction.md](references/process/style-guide-construction.md)
 4. Reference [styles/examples/](references/styles/examples/) for worked examples
 5. Validate against [eval/rubrics/rubrics.md](eval/rubrics/rubrics.md)
-6. Convert to engine YAML via [references/outputs/engine-styleguide.md](references/outputs/engine-styleguide.md) (only 4 YAML files needed — engine derives the rest)
-7. Set up the engine: [references/outputs/styleguide-setup-guide.md](references/outputs/styleguide-setup-guide.md) (end-to-end setup, two workflows, codefre.sh reference)
-8. Preview: `npx @noizu/styleguide serve ./design/theme/` or `./serve-project.sh {project-name}`
 
 ### Creating a Logo
 1. Read [references/outputs/svg-logos.md](references/outputs/svg-logos.md) (logo types, principles, templates)
@@ -506,7 +414,6 @@ Before committing to a visual style for a new page, site, or brand surface, run 
 
 | Task | Read These |
 |------|-----------|
-| **Scaffolding a new project** | `references/outputs/project-scaffold.md` |
 | **Generating personas, stories, screens** | `references/outputs/product-management-artifacts.md` |
 | **Starting any project** | `references/core-philosophy.md` |
 | **Choosing visual direction** | `styles/<industry-default>.md` |
@@ -543,10 +450,7 @@ Before committing to a visual style for a new page, site, or brand surface, run 
 | **Design handoff** | `references/outputs/figma-spec.md` + `references/process/handoff.md` |
 | **Running a design sprint** | `references/process/design-sprint.md` + `references/process/quality-gates.md` |
 | **Building a style guide** | `references/process/style-guide-construction.md` + `styles/examples/` |
-| **Engine style guide** | `references/outputs/engine-styleguide.md` |
 | **Authoring a theme treatise** | `references/outputs/theme-treatise.md` |
-| **Engine setup (end-to-end)** | `references/outputs/styleguide-setup-guide.md` |
-| **Package imports & component API** | `references/outputs/engine-styleguide.md` §10 |
 | **Feedback iteration** | `references/process/iteration.md` |
 | **Generating brand/OG/hero/screen art** | `references/outputs/media-prompts.md` |
 | **Planning visual style directions** | `references/shared/mockup-direction-workflow.md` |
@@ -637,13 +541,10 @@ All reference paths are relative to `references/`.
 - [examples/](references/styles/examples/) — 10 worked style guide examples for "Ipso The Lorem, Inc." (pure and mixed styles)
 
 **Output Formats** (`references/outputs/`):
-- [project-scaffold.md](references/outputs/project-scaffold.md) — Full-stack project setup: `init-proj-scaffold` usage, template hydration, DB/Redis registration, post-scaffold backend + frontend + design system setup
 - [product-management-artifacts.md](references/outputs/product-management-artifacts.md) — Three-phase pipeline: personas & user stories → screen extraction → component library; generates `project-management/` tree as design input
 - [sitemap.md](references/outputs/sitemap.md) — Sitemap markdown: information architecture as a design artifact, translates to starter app's `/sitemap/page.tsx`
 - [nextjs.md](references/outputs/nextjs.md) — Next.js App Router patterns, components, forms, deployment
 - [html-css.md](references/outputs/html-css.md) — Vanilla HTML/CSS, design tokens, utility classes, responsive patterns
-- [engine-styleguide.md](references/outputs/engine-styleguide.md) — Styleguide engine integration: YAML extraction from markdown, theme templates, symlink convention, dev server
-- [styleguide-setup-guide.md](references/outputs/styleguide-setup-guide.md) — End-to-end setup: two workflows (engine viewer vs project-local), codefre.sh reference implementation, setup checklist, common pitfalls
 - [theme-treatise.md](references/outputs/theme-treatise.md) — Theme treatise specification: design-theory document per theme (10-section contract), worked example, quality checklist; consumed by theme-designer for YAML fine-tuning
 - [landing-pages.md](references/outputs/landing-pages.md) — Conversion-focused templates, A/B testing, analytics integration
 - [p5js.md](references/outputs/p5js.md) — Interactive prototyping, animations, gesture handling
